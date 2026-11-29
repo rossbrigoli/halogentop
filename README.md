@@ -19,14 +19,30 @@ The server is detected by scanning `/proc` for a process whose cmdline contains 
 ## Requirements
 
 - Linux with an AMD GPU driver exposing `/sys/class/drm/card*/device/` sensors (`mem_info_gtt_used`, `gpu_busy_percent`, `pp_dpm_sclk`) — i.e. amdgpu on Strix Halo.
-- Python 3 with the standard library only (`curses` ships with most distros; on Fedora: `python3`).
+- Python 3.9+ with `curses` (ships with most distros; on Debian/Ubuntu: `apt install python3-curses`).
 - No root needed — all sources are world-readable sysfs/procfs files.
+
+## Install
+
+```bash
+# Recommended (isolated venv + command on PATH):
+pipx install halogentop
+
+# Or any plain pip:
+pip install --user halogentop
+
+# Upgrade later:
+pipx upgrade halogentop
+```
+
+Then just run `halogentop`. No GPU sensors? It still runs, showing zeros.
 
 ## Usage
 
 ```bash
-./halogentop.py            # refresh every 2s
-./halogentop.py -n 0.5     # refresh every 500ms
+halogentop                 # refresh every 2s
+halogentop -n 0.5          # refresh every 500ms
+./halogentop.py            # or run straight from the repo, no install
 ```
 
 Controls:
@@ -42,3 +58,11 @@ Controls:
 ## Disclaimer
 
 Built for Ross's Strix Halo lab box. Metrics paths are amdgpu/procfs-specific; other hardware will show zeros rather than crash.
+
+## Releasing (maintainers)
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install build twine
+.venv/bin/python -m build
+.venv/bin/twine upload dist/*        # needs PyPI API token
+```

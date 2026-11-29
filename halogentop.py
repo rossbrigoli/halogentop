@@ -190,10 +190,14 @@ def main(stdscr, interval):
         ch = stdscr.getch()
 
 
-if __name__ == "__main__":
+def cli():
     parser = argparse.ArgumentParser(description="Live Strix Halo & Halogen Flash Server memory monitor")
     parser.add_argument("-n", "--interval", type=float, default=2.0, help="Refresh interval in seconds (default: 2.0)")
     args = parser.parse_args()
     if args.interval <= 0:
         parser.error("Interval must be greater than 0")
     curses.wrapper(main, args.interval)
+
+
+if __name__ == "__main__":
+    cli()
